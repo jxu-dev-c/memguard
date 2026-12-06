@@ -1,0 +1,131 @@
+{
+  "dry_run": false,
+  "pressure_thresholds": {
+    "warning_swap_mb": 3500,
+    "critical_swap_mb": 6000,
+    "notify_reclaimed_mb": 300
+  },
+  "idle_policy": {
+    "tier2_idle_seconds": 300,
+    "tier3_idle_seconds": 900,
+    "respect_media_assertions": true
+  },
+  "tier0_protected": {
+    "bundle_ids": [
+      "com.docker.docker",
+      "io.tailscale.ipn.macsys",
+      "com.raycast.macos",
+      "com.1password.1password",
+      "com.microsoft.VSCode",
+      "com.apple.Terminal",
+      "com.googlecode.iterm2",
+      "com.google.Chrome",
+      "com.apple.Safari",
+      "com.apple.finder"
+    ],
+    "process_patterns": [
+      "com.apple.Virtualization.VirtualMachine",
+      "com.docker.",
+      "io.tailscale.",
+      "1Password",
+      "Raycast"
+    ],
+    "interactive_session_patterns": [
+      "Terminal.app",
+      "iTerm2",
+      "iTerm.app",
+      "Visual Studio Code.app",
+      "/sshd",
+      "/tmux",
+      "/screen"
+    ]
+  },
+  "tier1_orphans": {
+    "enabled": true,
+    "min_age_seconds": 1800,
+    "ancient_age_seconds": 86400,
+    "min_zero_cpu_ticks": 3,
+    "check_active_cdp_sockets": true,
+    "headless_browser_patterns": [
+      "Google Chrome for Testing",
+      "agent-browser-darwin",
+      "chromium/chrome-mac"
+    ],
+    "detached_cli_patterns": [
+      "pnpm dev:cli",
+      "pnpm --filter"
+    ],
+    "detached_cli_min_age_seconds": 7200,
+    "orphan_crashpad_enabled": true
+  },
+  "tier2_respawn_agents": {
+    "enabled": true,
+    "cooldown_seconds": 21600,
+    "targets": [
+      {
+        "name": "SCIM_Extension",
+        "match": "/SCIM_Extension$",
+        "max_mem_mb": 180,
+        "require_locked": false
+      },
+      {
+        "name": "tipsd",
+        "match": "/tipsd$",
+        "max_mem_mb": 150,
+        "require_locked": false
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "match": "/logioptionsplus_agent$",
+        "max_mem_mb": 220,
+        "require_locked": true
+      }
+    ]
+  },
+  "tier3_idle_gui_apps": {
+    "enabled": true,
+    "cooldown_seconds": 14400,
+    "targets": [
+      {
+        "bundle_id": "com.apple.ActivityMonitor",
+        "name": "Activity Monitor",
+        "min_idle_hours": 2,
+        "min_mem_mb": 40,
+        "method": "sigterm"
+      },
+      {
+        "bundle_id": "notion.id",
+        "name": "Notion",
+        "min_idle_hours": 12,
+        "min_mem_mb": 250,
+        "method": "sigterm"
+      },
+      {
+        "bundle_id": "com.apple.Notes",
+        "name": "Notes",
+        "min_idle_hours": 24,
+        "min_mem_mb": 150,
+        "method": "applescript_quit"
+      },
+      {
+        "bundle_id": "com.apple.MobileSMS",
+        "name": "Messages",
+        "min_idle_hours": 24,
+        "min_mem_mb": 150,
+        "method": "sigterm"
+      }
+    ],
+    "chrome_runaway_renderer": {
+      "enabled": false,
+      "require_critical_pressure": true,
+      "require_locked": true,
+      "min_mem_mb": 1536,
+      "min_zero_cpu_ticks": 10
+    }
+  },
+  "notifications": {
+    "enabled": true,
+    "reclaim_cooldown_seconds": 3600,
+    "critical_cooldown_seconds": 7200
+  }
+}
