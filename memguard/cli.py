@@ -18,7 +18,7 @@ _PKG_PARENT = _THIS_FILE.parent.parent
 if str(_PKG_PARENT) not in sys.path:
     sys.path.insert(0, str(_PKG_PARENT))
 
-from memguard import __version__
+from memguard import __version__, docker_idle
 from memguard.detector import ActionPlan, MemoryDetector
 from memguard.executor import ActionExecutor
 from memguard.state import (
@@ -203,6 +203,12 @@ def cmd_tick(cfg: Dict[str, Any], state: StateStore) -> int:
         dry_run = bool(cfg.get("dry_run", False))
         executor = ActionExecutor(cfg, state)
         results = executor.execute_batch(actions, before_mem=mem, dry_run=dry_run, notify=True)
+        try:
+            msg = docker_idle.tick(cfg, state, now, dry_run=dry_run)
+            if msg:
+                print(f"[{_fmt_ts(now)}] {msg}")
+        except Exception as exc:  # never let the Docker check break the main tick
+            print(f"[{_fmt_ts(now)}] docker idle check error: {exc}", file=sys.stderr)
         state.save()
 
         if results:

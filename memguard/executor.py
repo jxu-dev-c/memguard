@@ -123,7 +123,8 @@ class ActionExecutor:
 
         terminated = [p for p in action.pids if p not in alive]
         succeeded = len(terminated) > 0 and err is None
-        if succeeded and action.cooldown_seconds > 0:
+        # Tier 2 failures also cool down, so a stuck agent is not retried every tick
+        if (succeeded or action.tier == 2) and action.cooldown_seconds > 0:
             self.state.mark_cooldown(action.target_key)
 
         return ExecutionResult(

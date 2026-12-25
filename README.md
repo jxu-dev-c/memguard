@@ -11,8 +11,10 @@ Zero-disruption, zero-dependency background memory manager for macOS (`launchd` 
 - **Four-tier policy**:
   - **Tier 0 (Protected)**: Immutable whitelist for self-hosted services, VPN/network tools, terminals, editors, and active interactive subtrees.
   - **Tier 1 (Orphans & Zombies)**: Safe anytime cleanup of detached `ppid=1` headless browsers (`agent-browser`, `Google Chrome for Testing`, Playwright/Chromium with no active TCP/CDP clients), orphaned `chrome_crashpad_handler`, and abandoned no-TTY CLI jobs.
-  - **Tier 2 (Leak-prone auto-respawn agents)**: Gentle `SIGTERM` only during `IDLE` or `LOCKED` when memory exceeds threshold (e.g., `SCIM_Extension`, `tipsd`, `logioptionsplus_agent`), letting `launchd` respawn a fresh low-memory instance.
+  - **Tier 2 (Leak-prone auto-respawn agents)**: Gentle `SIGTERM` only during `IDLE` or `LOCKED` when memory exceeds threshold (e.g., `SCIM_Extension`, `tipsd`, `logioptionsplus_agent`), letting `launchd` respawn a fresh low-memory instance. Targets can opt in to `SIGKILL` fallback (`force_kill`) and to running while the user is active (`any_state`), e.g. for a leaking `mediaanalysisd-access`.
   - **Tier 3 (Long-idle non-whitelisted GUI apps)**: Runs only during `IDLE`/`LOCKED` **and** under memory/swap pressure, gracefully closing non-whitelisted apps untouched for hours.
+
+- **Docker idle stop (optional, off by default)**: Stops Docker Desktop after `idle_minutes` with no running containers and no `docker` CLI activity. Start it again with `docker desktop start`.
 
 ## Quick Start
 

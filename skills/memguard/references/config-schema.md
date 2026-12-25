@@ -38,12 +38,15 @@ Runs in all user states (`ACTIVE`, `IDLE`, `LOCKED`) because targets are strictl
 - `orphan_crashpad_enabled` (`true`): Cleans `chrome_crashpad_handler` processes with `ppid=1` whose owning `.app` bundle has no living main process.
 
 ### `tier2_respawn_agents`
-Gentle `SIGTERM` (never `SIGKILL`) for `launchd`-managed agents that respawn cleanly with low memory.
+`SIGTERM` for `launchd`-managed agents that respawn cleanly with low memory. `SIGKILL` is used only for targets with `force_kill`. Failed attempts also start the cooldown.
 Each item in `targets`:
 - `name`: Unique label used for cooldown tracking (`tier2:<name>`).
 - `match`: Regex matched against executable path or full `args`.
 - `max_mem_mb`: Trigger threshold (MB, using macOS `top` footprint fallback to RSS).
 - `require_locked`: If `true`, only runs when the screen is locked (recommended for input/peripheral daemons like `logioptionsplus_agent`).
+- `any_state` (`false`): If `true`, also runs while the user is `ACTIVE`.
+- `force_kill` (`false`): If `true`, sends `SIGKILL` when the process ignores `SIGTERM` for 3 seconds.
+- `cooldown_seconds`: Overrides the section default for this target.
 
 ### `tier3_idle_gui_apps`
 Runs only when user is `IDLE` (`>= tier3_idle_seconds`) or `LOCKED` **and** system is under memory/swap pressure.
@@ -55,6 +58,12 @@ Each item in `targets`:
 
 `chrome_runaway_renderer` (disabled by default):
 - Optional extreme-pressure-only reaper for single Chrome renderer processes exceeding `min_mem_mb` while `LOCKED` under `CRITICAL` pressure.
+
+### `docker_idle`
+Stops Docker Desktop (`docker desktop stop`) when it is unused. Errors count as "in use".
+- `enabled` (`false`): Turn the policy on.
+- `idle_minutes` (`30`): Continuous idle time before stopping. Resets on activity, a new Docker session, or a gap in checks (Mac asleep).
+- `check_interval_seconds` (`300`): Time between checks.
 
 ### `notifications`
 - `enabled` (`true`): Toggle macOS Notification Center alerts.

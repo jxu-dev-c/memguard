@@ -190,7 +190,6 @@ class MemoryDetector:
         if (
             2 in tiers
             and self.config.get("tier2_respawn_agents", {}).get("enabled", True)
-            and user_state_t2 in ("IDLE", "LOCKED")
         ):
             t2_actions = self._detect_tier2(
                 now=now,
@@ -458,6 +457,9 @@ class MemoryDetector:
                 continue
             if require_locked and user_state != "LOCKED":
                 continue
+            # "any_state" targets are enforced even while the user is active
+            if user_state not in ("IDLE", "LOCKED") and not target.get("any_state", False):
+                continue
             if state.in_cooldown(key, cooldown, now):
                 continue
 
@@ -487,7 +489,7 @@ class MemoryDetector:
                     pids=sorted(matched_pids),
                     estimated_mem_mb=round(total_mem, 1),
                     estimated_cmprs_mb=round(total_cmprs, 1),
-                    method="sigterm",
+                    method="sigterm_kill_tree" if target.get("force_kill", False) else "sigterm",
                     reason=(
                         f"Memory {total_mem:.1f}MB >= {max_mem_mb:.0f}MB "
                         f"during {user_state}; launchd respawns cleanly"

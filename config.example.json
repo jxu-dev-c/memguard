@@ -72,13 +72,32 @@
         "name": "tipsd",
         "match": "/tipsd$",
         "max_mem_mb": 150,
-        "require_locked": false
+        "require_locked": false,
+        "force_kill": true
       },
       {
         "name": "logioptionsplus_agent",
         "match": "/logioptionsplus_agent$",
         "max_mem_mb": 220,
         "require_locked": true
+      },
+      {
+        "name": "mediaanalysisd-access",
+        "match": "/mediaanalysisd-access$",
+        "max_mem_mb": 500,
+        "require_locked": false,
+        "any_state": true,
+        "force_kill": true,
+        "cooldown_seconds": 1800
+      },
+      {
+        "name": "mediaanalysisd",
+        "match": "/mediaanalysisd$",
+        "max_mem_mb": 500,
+        "require_locked": false,
+        "any_state": true,
+        "force_kill": true,
+        "cooldown_seconds": 1800
       }
     ]
   },
@@ -127,5 +146,10 @@
     "enabled": true,
     "reclaim_cooldown_seconds": 3600,
     "critical_cooldown_seconds": 7200
+  },
+  "docker_idle": {
+    "enabled": false,
+    "idle_minutes": 30,
+    "check_interval_seconds": 300
   }
 }
