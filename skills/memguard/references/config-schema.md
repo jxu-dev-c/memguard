@@ -65,6 +65,13 @@ Stops Docker Desktop (`docker desktop stop`) when it is unused. Errors count as 
 - `idle_minutes` (`30`): Continuous idle time before stopping. Resets on activity, a new Docker session, or a gap in checks (Mac asleep).
 - `check_interval_seconds` (`300`): Time between checks.
 
+### `login_quit`
+Sends `SIGTERM` to listed apps that started at login. It ignores Tier 0 because each target is an explicit opt-in.
+- `enabled` (`false`): Turn the rule on.
+- `startup_window_seconds` (`120`): An instance started this soon after login counts as auto-started.
+- `act_within_seconds` (`900`): Only act this long after login; later instances are left alone.
+- `targets`: `name`, `match` (regex on full `args`), and optional `vpn_bundle_id` (skip unless that app's VPN is clearly disconnected).
+
 ### `notifications`
 - `enabled` (`true`): Toggle macOS Notification Center alerts.
 - `reclaim_cooldown_seconds` (`3600`): Minimum seconds between reclaim notifications.

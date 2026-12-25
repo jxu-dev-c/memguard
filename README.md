@@ -15,6 +15,7 @@ Zero-disruption, zero-dependency background memory manager for macOS (`launchd` 
   - **Tier 3 (Long-idle non-whitelisted GUI apps)**: Runs only during `IDLE`/`LOCKED` **and** under memory/swap pressure, gracefully closing non-whitelisted apps untouched for hours.
 
 - **Docker idle stop (optional, off by default)**: Stops Docker Desktop after `idle_minutes` with no running containers and no `docker` CLI activity. Start it again with `docker desktop start`.
+- **Login quit (optional, off by default)**: Quits listed apps that macOS auto-started at login, for apps that re-enable their own login item. Manually opened instances and connected VPNs are left alone.
 
 ## Quick Start
 
